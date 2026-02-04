@@ -1,0 +1,155 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = null;
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.umd.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://code.highcharts.com/css/stocktools/gui.css">
+    <link rel="stylesheet" type="text/css" href="https://code.highcharts.com/css/annotations/popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">XMLT</span>
+                <h1>XMLT Token</h1>
+            </div>
+            <div class="wallet-section">
+                <button id="connectWallet" class="btn btn-primary">
+                    <span class="wallet-icon"></span>Kết Nối Ví
+                </button>
+                <div class="walletInfo hidden" id="walletInfo">
+                    <span class="wallet-address" id="walletAddress">0xfg46324b12451g</span>
+                    <span class="wallet-balance" id="walletBalance">0 ETH</span>
+                </div>
+            </div>
+        </header>
+        <main class="main-content">
+            <section class="chart-section">
+                <div class="section-header">
+                    <h2>Biểu đồ giá XMLT</h2>
+                    <div class="price-info">
+                        <span class="current-price" id="currentPrice">0.001 ETH</span>
+                        <span class="price-change positive" id="priceChange">+0.00%</span>
+                    </div>
+                </div>
+                <div id="priceChart" class="chart-container"></div>
+            </section>
+            <aside class="right-panel">
+                <section class="token-info-section">
+                    <h3>Thông tin XMLT Token</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Tên:</span>
+                            <span class="info-value" id="tokenName">XMLT Token</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Symbol</span>
+                            <span class="info-value" id="tokenSymbol">XMLT</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tổng cung:</span>
+                            <span class="info-value" id="tokenSupply">1,000,000</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Giá hiện tại:</span>
+                            <span class="info-value" id="tokenPrice">0.001 ETH</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Số dư của bạn</span>
+                            <span class="info-value highlight" id="userBalance">0 XMLT</span>
+                            </div>
+                        <div class="info-item">
+                            <span class="info-label">Contract: </span>
+                            <span class="info-value contract-addr" 
+                                id="contractAddress">Chưa kết nối</span>
+                        </div>
+                    </div>
+                </section>
+                <section class="trade-section">
+                    <h3></h3>
+                    <div class="trade-tabs">
+                        <button class="tab-btn active" data-tab="buy">Mua</button>
+                        <button class="tab-btn" data-tab="sell">Bán</button>
+                    </div>
+                    <div class="trade-form active" id="buyForm">
+                        <div class="form-group">
+                            <label for="">Số lượng ETH:</label>
+                            <input type="number" id="buyAmount" placeholder="0.01" step="0.001" min="0">
+                            <span class="hint">
+                                Bạn sẽ nhận được: 
+                                <span id="buyEstimate">0</span>
+                                <span class="hint"> XMLT</span>
+                            </span></div>
+                        <button id="buyBtn" class="btn btn-buy">Mua XMLT</button>
+                    </div>
+                    <div class="trade-form" id="sellForm">
+                        <div class="form-group">
+                            <label for="">Số lượng XMLT:</label>
+                            <input type="number" id="sellAmount" placeholder="100" step="1" min="0">
+                            <span class="hint">
+                                Bạn sẽ nhận được:
+                                <span id="sellEstimate">0</span>
+                                <span> ETH </span>
+                                </span>
+                            </div>
+                        <button id="sellBtn" class="btn btn-sell">Bán XMLT</button>
+                    </div>
+                </section>
+                <section class="orderbook-section">
+                    <h3>Sổ lệnh giao dịch</h3>
+                    <div class="orderbook">
+                        <div class="orderbook-header"><span>loại</span><span>Số lượng</span><span>Giá (ETH)</span><span>Thời gian</span></div>
+                        <div class="orderbook-body" id="orderbook">
+                            @* <div class="order-item buy">
+                                <span class="order-type">MUA</span>
+                                <span>1,000 XMLL</span>
+                                <span>0.001</span>
+                                <span>12:30:45</span>
+                            </div>
+                            <div class="order-item buy">
+                                <span class="order-type">MUA</span>
+                                <span>1,000 XMLL</span>
+                                <span>0.001</span>
+                                <span>12:30:45</span>
+                            </div>
+                            <div class="order-item sell">
+                                <span class="order-type">BÁN</span>
+                                <span>500 XMLT</span>
+                                <span>0.001</span>
+                                <span>12:28:30</span>
+                            </div>
+                            <div class="order-item sell">
+                                <span class="order-type">BÁN</span>
+                                <span>500 XMLT</span>
+                                <span>0.001</span>
+                                <span>12:28:30</span>
+                            </div> *@
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </main>
+        <div class="status-message hidden" id="statusMessage"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.0/dist/browser/signalr.min.js"></script>
+    <script src="https://code.highcharts.com/stock/highstock.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script src="https://code.highcharts.com/indicators/indicators.js"></script>
+    <script src="https://code.highcharts.com/indicators/rsi.js"></script>
+    <script src="https://code.highcharts.com/indicators/ema.js"></script>
+    <script src="https://code.highcharts.com/indicators/macd.js"></script>
+    <script src="https://code.highcharts.com/modules/drag-panes.js"></script>
+    <script src="https://code.highcharts.com/modules/annotations-advanced.js"></script>
+    <script src="https://code.highcharts.com/modules/price-indicator.js"></script>
+    <script src="https://code.highcharts.com/modules/full-screen.js"></script>
+    <script src="https://code.highcharts.com/modules/stock-tools.js"></script>
+    <script src="~/js/config.js"></script>
+    <script src="~/js/index.js"></script>
+
+</body>
